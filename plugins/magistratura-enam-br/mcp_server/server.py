@@ -16,7 +16,7 @@ from .outputs import (
     SearchOutput,
     SessionOutput,
 )
-from .resources import LEGACY_UI_URI, UI_MIME_TYPE, UI_URI, load_question_widget
+from .resources import LEGACY_UI_URIS, UI_MIME_TYPE, UI_URI, load_question_widget
 from .tools import StudyService, _utc_now
 
 Option = Literal["A", "B", "C", "D", "E"]
@@ -105,7 +105,10 @@ def build_server(config: LibraryConfig) -> MCPServer:
     def buscar_acervo(
         consulta: str, limite: int = 8, prefixo: str | None = None
     ) -> SearchOutput:
-        """Busca trechos rastreáveis no índice Markdown local."""
+        """Busca trechos rastreáveis diretamente, sem diagnóstico prévio do acervo.
+
+        Use termos específicos e amplie limite/prefixo quando faltar suporte ao pedido.
+        """
         return service.search(consulta, limit=limite, path_prefix=prefixo)
 
     @server.tool(
@@ -116,7 +119,10 @@ def build_server(config: LibraryConfig) -> MCPServer:
         ),
     )
     def diagnosticar_acervo() -> DiagnosticOutput:
-        """Informa a raiz configurada e o estado do índice local sem gravar arquivos."""
+        """Diagnostica o índice quando solicitado ou após falha da busca, sem gravar.
+
+        Não é pré-requisito para buscar_acervo nem para iniciar estudo delimitado.
+        """
         return service.diagnose_library()
 
     @server.tool(
@@ -225,47 +231,29 @@ def build_server(config: LibraryConfig) -> MCPServer:
         """Consulta a projeção atual autorizada, sem renderização ou gravação."""
         return service.questions.get_session(session_id)
 
-    @server.resource(
-        LEGACY_UI_URI,
-        name="questao-juridica-interativa-v1",
-        title="Questão jurídica interativa (compatibilidade)",
-        description="Alias compatível do widget para catálogos ainda vinculados à versão anterior.",
-        mime_type=UI_MIME_TYPE,
-        meta={
-            "ui": {
-                "prefersBorder": True,
-                "csp": {"connectDomains": [], "resourceDomains": []},
+    for uri in (*LEGACY_UI_URIS, UI_URI):
+        version = uri.rsplit("/", 1)[1].removesuffix(".html")
+        name = "questao-juridica-interativa" if uri == UI_URI else f"questao-juridica-interativa-{version}"
+        server.resource(
+            uri,
+            name=name,
+            title="Questão jurídica interativa",
+            description="Widget acessível para responder e corrigir questões jurídicas.",
+            mime_type=UI_MIME_TYPE,
+            meta={
+                "ui": {
+                    "prefersBorder": True,
+                    "csp": {"connectDomains": [], "resourceDomains": []},
+                },
+                "openai/widgetDescription": "Questão jurídica objetiva com correção após a tentativa.",
+                "openai/ui": {"availableDisplayModes": ["inline", "fullscreen"]},
+                "openai/widgetPrefersBorder": True,
+                "openai/widgetCSP": {
+                    "connect_domains": [],
+                    "resource_domains": [],
+                },
             },
-            "openai/ui": {"availableDisplayModes": ["inline", "fullscreen"]},
-            "openai/widgetPrefersBorder": True,
-            "openai/widgetCSP": {
-                "connect_domains": [],
-                "resource_domains": [],
-            },
-        },
-    )
-    @server.resource(
-        UI_URI,
-        name="questao-juridica-interativa",
-        title="Questão jurídica interativa",
-        description="Widget acessível para responder e corrigir questões jurídicas.",
-        mime_type=UI_MIME_TYPE,
-        meta={
-            "ui": {
-                "prefersBorder": True,
-                "csp": {"connectDomains": [], "resourceDomains": []},
-            },
-            "openai/widgetDescription": "Questão jurídica objetiva com correção após a tentativa.",
-            "openai/ui": {"availableDisplayModes": ["inline", "fullscreen"]},
-            "openai/widgetPrefersBorder": True,
-            "openai/widgetCSP": {
-                "connect_domains": [],
-                "resource_domains": [],
-            },
-        },
-    )
-    def question_widget() -> str:
-        return load_question_widget()
+        )(load_question_widget)
 
     return server
 

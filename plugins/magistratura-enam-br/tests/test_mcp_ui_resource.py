@@ -11,8 +11,8 @@ from test_mcp_question_sessions import sessao
 from mcp_server.config import LibraryConfig
 from mcp_server.server import build_server
 
-UI_URI = "ui://estudo-juridico/questao/v2.html"
-LEGACY_UI_URI = "ui://estudo-juridico/questao/v1.html"
+UI_URI = "ui://estudo-juridico/questao/v3.html"
+LEGACY_UI_URIS = ["ui://estudo-juridico/questao/v1.html", "ui://estudo-juridico/questao/v2.html"]
 
 
 @pytest.fixture
@@ -220,10 +220,11 @@ async def test_recurso_ui_e_autocontido(server):
 
 
 @pytest.mark.anyio
-async def test_recurso_ui_anterior_permanece_disponivel_durante_atualizacao(server):
+@pytest.mark.parametrize("legacy_uri", LEGACY_UI_URIS)
+async def test_recurso_ui_anterior_permanece_disponivel_durante_atualizacao(server, legacy_uri):
     async with Client(server) as client:
         current = await client.read_resource(UI_URI)
-        legacy = await client.read_resource(LEGACY_UI_URI)
+        legacy = await client.read_resource(legacy_uri)
 
     assert legacy.contents[0].meta["openai/ui"]["availableDisplayModes"] == ["inline", "fullscreen"]
     assert legacy.contents[0].mime_type == current.contents[0].mime_type

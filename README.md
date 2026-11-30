@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="plugins/magistratura-enam-br/.codex-plugin/plugin.json"><img alt="Versão 0.8.0" src="https://img.shields.io/badge/vers%C3%A3o-0.8.0-006B4F"></a>
+  <a href="plugins/magistratura-enam-br/.codex-plugin/plugin.json"><img alt="Versão 0.8.2" src="https://img.shields.io/badge/vers%C3%A3o-0.8.2-006B4F"></a>
   <a href="plugins/magistratura-enam-br/pyproject.toml"><img alt="Python 3.14" src="https://img.shields.io/badge/Python-3.14-1F6F54"></a>
   <a href="https://github.com/junior-aguiar-eng/magistratura-enam-br/actions/workflows/validar.yml"><img alt="Validação" src="https://github.com/junior-aguiar-eng/magistratura-enam-br/actions/workflows/validar.yml/badge.svg"></a>
   <a href="https://github.com/junior-aguiar-eng/magistratura-enam-br/actions/workflows/docs.yml"><img alt="Documentação" src="https://github.com/junior-aguiar-eng/magistratura-enam-br/actions/workflows/docs.yml/badge.svg"></a>
@@ -32,6 +32,8 @@ O **Estudo Jurídico Avançado** reúne cinco skills especializadas para estudo,
 O plugin prioriza rigor jurídico, prática deliberada, feedback explicativo, recuperação espaçada e rastreabilidade. Não presume memória automática, não cria perfil sem autorização e não interpreta ausência de dados como desempenho insuficiente.
 
 As questões objetivas também podem usar um servidor MCP local e um widget interativo. O modelo gera o conteúdo jurídico; o servidor mantém o gabarito fora do navegador até a tentativa e registra questões e respostas somente na biblioteca local autorizada. No Codex, a conexão é por `stdio`; no ChatGPT, depende de um túnel privado configurado separadamente. Consulte [Questões interativas](docs/site/questoes-interativas.md) e [Conexão privada com o ChatGPT](plugins/magistratura-enam-br/docs/chatgpt-local.md).
+
+Na versão 0.8.2, uma questão respondida pode servir de ponto de partida para outro pedido no chat. Use **Aprofunde esta distinção** para explorar o fundamento ou **Outra questão sobre este ponto** para continuar o treino. Se você errou, **Explique meu erro** pede uma explicação sobre a alternativa que marcou.
 
 Após a primeira indexação explícita, é possível instalar separadamente uma verificação pontual do acervo Markdown: ela roda no login e a cada dez minutos, atualiza o índice somente quando detecta mudança e encerra, sem manter um monitor de arquivos residente. A opção e sua remoção estão descritas no [guia de conexão local](plugins/magistratura-enam-br/docs/chatgpt-local.md#verificação-pontual-do-índice-no-windows).
 
@@ -90,6 +92,15 @@ codex plugin add magistratura-enam-br@magistratura-enam-br
 ```
 
 Esse comando instala a tag `v0.8.0`. O repositório é público e pode ser obtido sem permissão individual de leitura. A instalação é local por computador e não é sincronizada automaticamente.
+
+Para instalar a versão 0.8.2 com a correção dos botões, use a branch de desenvolvimento e confira a versão instalada no Codex.
+
+```powershell
+codex plugin marketplace add junior-aguiar-eng/magistratura-enam-br --ref codex/incrementos-mcp-calibracao
+codex plugin add magistratura-enam-br@magistratura-enam-br
+```
+
+Confira a saída de `codex plugin list -m magistratura-enam-br --json`. Para esta atualização, a entrada instalada deve indicar `0.8.2` e `enabled: true`. O ChatGPT usa a cópia do servidor indicada no perfil do túnel.
 
 ### Uso do MCP no Claude Code
 

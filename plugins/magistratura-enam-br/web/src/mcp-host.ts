@@ -1,4 +1,5 @@
 import { App, applyDocumentTheme, applyHostStyleVariables, type McpUiHostContext } from "@modelcontextprotocol/ext-apps";
+import { version } from "../package.json";
 import { normalizeToolResult, readQuestion, type Question, type QuestionHost, type QuestionPresentation, type DisplayMode, type ToolResult } from "./contracts";
 
 const CALL_TIMEOUT = 30000;
@@ -6,7 +7,7 @@ const SESSION_ID = /^qsn_[0-9a-f]{16,64}$/;
 const rank = { ready: 0, answered: 1, invalidated: 2 };
 
 export function createQuestionHost(onResult: (result: ToolResult) => void, onPresentation?: (presentation: QuestionPresentation) => void): QuestionHost {
-  const app = new App({ name: "estudo-juridico-question-widget", version: "0.1.0" }, { availableDisplayModes: ["inline", "fullscreen"] }, { autoResize: false });
+  const app = new App({ name: "estudo-juridico-question-widget", version }, { availableDisplayModes: ["inline", "fullscreen"] }, { autoResize: false });
   let closed = false;
   let sdkActive = true;
   let transport: "sdk" | "openai" | undefined;
@@ -15,7 +16,11 @@ export function createQuestionHost(onResult: (result: ToolResult) => void, onPre
   let expectedSession: string | undefined;
   let delivered: Question | undefined;
   const retired = new Set<string>();
-  const capabilities = { messages: false, context: false };
+  let sdkMessages = false;
+  const capabilities = {
+    get messages() { return sdkMessages || typeof window.openai?.sendFollowUpMessage === "function"; },
+    context: false,
+  };
   const pendingLegacy = new Set<(error: Error) => void>();
   let observer: ResizeObserver | undefined;
   let resizeFrame: number | undefined;
@@ -157,7 +162,7 @@ export function createQuestionHost(onResult: (result: ToolResult) => void, onPre
       const hostCapabilities = app.getHostCapabilities();
       if (!hostCapabilities?.serverTools) throw new Error("Host sem ferramentas MCP");
       transport = "sdk";
-      capabilities.messages = Boolean(hostCapabilities.message);
+      sdkMessages = Boolean(hostCapabilities.message);
       capabilities.context = Boolean(hostCapabilities.updateModelContext);
       applyPresentation(app.getHostContext() ?? {});
       setupResize();
@@ -170,7 +175,6 @@ export function createQuestionHost(onResult: (result: ToolResult) => void, onPre
     }
     legacy = window.openai;
     transport = "openai";
-    capabilities.messages = Boolean(legacy?.sendFollowUpMessage);
     window.addEventListener("openai:set_globals", receiveGlobals);
     if (legacy) legacyPresentation(legacy);
     receiveInput(legacy?.toolInput);
@@ -245,11 +249,11 @@ export function createQuestionHost(onResult: (result: ToolResult) => void, onPre
     async sendMessage(text, sessionId) {
       if (closed || !transport || !capabilities.messages) throw new Error("Mensagens indisponíveis");
       if (!SESSION_ID.test(sessionId) || (expectedSession && sessionId !== expectedSession)) throw new Error("Sessão divergente da entrada do host");
-      if (transport === "sdk") {
+      if (sdkMessages) {
         const result = await app.sendMessage({ role: "user", content: [{ type: "text", text }] }, { timeout: CALL_TIMEOUT });
         if (result.isError) throw new Error("Mensagem recusada pelo host");
       } else {
-        const result = await legacyCall(() => legacy!.sendFollowUpMessage!({ prompt: text }));
+        const result = await legacyCall(() => window.openai!.sendFollowUpMessage!({ prompt: text }));
         if (result && typeof result === "object" && "isError" in result && result.isError) throw new Error("Mensagem recusada pelo host");
       }
       if (closed || (expectedSession && sessionId !== expectedSession)) throw new Error("Host encerrado ou sessão alterada");

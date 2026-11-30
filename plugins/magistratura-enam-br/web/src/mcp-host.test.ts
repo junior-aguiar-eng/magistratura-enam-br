@@ -62,6 +62,17 @@ test("SDK envia mensagem e substitui contexto por payload mínimo", async () => 
   host.close();
 });
 
+test("host com ferramentas SDK pode enviar pelo canal de mensagens OpenAI", async () => {
+  const { host, post } = await sdkHost(true);
+  const sendFollowUpMessage = vi.fn().mockResolvedValue(undefined);
+  window.openai!.sendFollowUpMessage = sendFollowUpMessage;
+  expect(host.capabilities.messages).toBe(true);
+  await host.sendMessage("Outra questão", ready.session_id);
+  expect(sendFollowUpMessage).toHaveBeenCalledExactlyOnceWith({ prompt: "Outra questão" });
+  expect(post.mock.calls.some(([m]) => m.method === "ui/message")).toBe(false);
+  host.close();
+});
+
 test("host sem capacidade não envia mensagem ou contexto", async () => {
   const { host, post } = await sdkHost();
   await expect(host.sendMessage("Pedido", ready.session_id)).rejects.toThrow();

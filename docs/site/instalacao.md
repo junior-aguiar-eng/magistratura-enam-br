@@ -22,27 +22,18 @@ No Windows, também é possível instalar a partir de um ZIP descompactado em pa
 
 O Codex usa a configuração MCP local por `stdio`. O ChatGPT exige conexão remota; para este servidor privado, o [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) fornece essa conexão sem abrir porta de entrada. A instalação do plugin no Codex não demonstra que o app do ChatGPT esteja conectado, nem instala automaticamente nele uma habilidade global avulsa do Codex.
 
-## Atualização
+## Instalar a versão 0.8.2 da branch
 
-Cada release deve ser consumida por tag explícita. Atualize o snapshot do marketplace para a nova tag, reinstale o plugin e abra uma nova tarefa para carregar a nova versão.
+A tag `v0.8.0` instala a release de outubro. Para usar a correção dos botões de continuidade, selecione a branch que contém a versão 0.8.2.
 
-O repositório e suas releases são públicos. O acervo, os registros de estudo e as credenciais permanecem locais e não fazem parte da distribuição.
+```powershell
+codex plugin marketplace add junior-aguiar-eng/magistratura-enam-br --ref codex/incrementos-mcp-calibracao
+codex plugin add magistratura-enam-br@magistratura-enam-br
+codex plugin list -m magistratura-enam-br --json
+```
 
-## Gates dos incrementos MCP e pedagogia
+Na lista, confira a versão e o campo `enabled` do plugin instalado. Abra uma nova tarefa do Codex para carregar a atualização. Para voltar à release de outubro, selecione novamente a tag `v0.8.0` e reinstale o plugin. A mesma biblioteca pode ser usada nas duas versões.
 
-As tasks 1–8 foram executadas localmente na branch
-`codex/incrementos-mcp-calibracao` e compõem a versão 0.8.0. Validar stdio
-em uma sessão efêmera da CLI não substitui reinstalação do plugin nem
-homologação do card no ChatGPT.
+## Conferir o card no ChatGPT
 
-Para homologar a versão no ChatGPT, é necessário identificar sua
-conexão MCP, cliente/capacidades e versão efetivamente servida. O fullscreen
-depende do modo concedido pelo host; recusa deve manter o fluxo utilizável.
-Até essa verificação, fullscreen, reconstrução visual e ações do card
-permanecem pendentes em host real. O ensaio com material anexado usa
-instruções fornecidas manualmente, sem provar instalação da candidata.
-
-Depois de uma publicação autorizada, compare o cache instalado com a árvore
-da tag e abra tarefa nova. Para rollback, retorne ao snapshot v0.7.5 do
-marketplace e reinstale, preservando acervo/configuração/registros locais.
-Não é necessário apagar dados de estudo para trocar a versão do código.
+Se o perfil do túnel aponta para um checkout, atualize também essa cópia e reinicie o servidor MCP que o túnel executa. Em uma conversa nova, peça ao app que reabra uma questão anteriormente respondida de forma incorreta. Clique em **Explique meu erro** e confira se a explicação se refere à alternativa marcada. Os demais botões e as opções disponíveis em cada estado estão descritos em [Questões interativas](questoes-interativas.md).

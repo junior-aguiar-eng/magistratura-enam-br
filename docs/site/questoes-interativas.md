@@ -4,6 +4,16 @@ Cada questão é gerada dinamicamente pelo modelo, conforme o pedido e o materia
 
 O servidor MCP fornece capacidades operacionais: indexa Markdown autorizado, localiza trechos, cria a sessão, conserva o gabarito fora do navegador, renderiza o widget, corrige a alternativa e registra o histórico. A interface nunca substitui a verificação jurídica.
 
+## Continuar o estudo após responder
+
+| Botão | Quando aparece | O que pedir ao chat |
+| --- | --- | --- |
+| **Explique meu erro** | Após uma resposta incorreta | Explicar por que a alternativa marcada falha naquele caso. |
+| **Aprofunde esta distinção** | Após um acerto ou erro | Desenvolver a distinção jurídica que decide a questão. |
+| **Outra questão sobre este ponto** | Após a resposta ou a invalidação da questão | Preparar um novo exercício sobre o mesmo ponto. |
+
+O clique confere o estado atual da sessão e envia o pedido à conversa. Se o aplicativo não oferecer envio de mensagens, o card apresenta o pedido para copiar e colar. Em uma questão invalidada, o pedido de outro exercício leva um aviso sobre o defeito da questão anterior.
+
 ## Fontes e cautela
 
 A geração pode combinar a biblioteca local com fontes atuais. A ordem de autoridade é Planalto para legislação, STF e STJ para jurisprudência, seguida do acervo autorizado e de fontes jurídicas editoriais confiáveis como apoio. Fonte editorial não substitui a confirmação canônica.

@@ -11,7 +11,7 @@ export function singleFileBuild(): Plugin {
         cssCodeSplit: false,
         assetsDir: "",
         chunkSizeWarningLimit: 1000,
-        rollupOptions: { output: { inlineDynamicImports: true } },
+        rolldownOptions: { output: { codeSplitting: false } },
       },
     }),
     generateBundle(_options, bundle) {
