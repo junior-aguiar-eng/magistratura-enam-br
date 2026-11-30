@@ -13,6 +13,7 @@ test.each<FollowUpAction>(["explain_error", "deepen_distinction", "new_question"
   expect(result.context).toEqual({ schema_version: "1.0.0", session_id: ready.session_id, action, subject: "Civil", topic: "Provas", state: "answered" });
   expect(result.text).toContain(ready.session_id);
   expect(result.text).toContain("obter_questao");
+  expect(result.text).toContain("renderizar_questao");
   expect(result.text).toContain(action);
   expect(JSON.stringify(result)).not.toMatch(/correct_option|selected_option|correction|Segredo|Caso privado/);
 });

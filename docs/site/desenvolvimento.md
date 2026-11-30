@@ -2,44 +2,41 @@
 
 ## Ambiente
 
-Na raiz do repositório:
+O servidor usa Python 3.14 e o CI do widget usa Node.js 26. Na raiz do repositório, prepare o ambiente com o lockfile versionado.
 
 ```powershell
-uv sync --project plugins/magistratura-enam-br --all-groups
+uv sync --project plugins/magistratura-enam-br --all-groups --locked
 ```
 
 ## Documentação principal
 
 ```powershell
-uv run --project plugins/magistratura-enam-br zensical serve --config-file mkdocs.yml
-uv run --project plugins/magistratura-enam-br zensical build --clean --config-file mkdocs.yml
+uv run --project plugins/magistratura-enam-br --group docs zensical serve --config-file mkdocs.yml
+uv run --project plugins/magistratura-enam-br --group docs zensical build --clean --config-file mkdocs.yml
 ```
 
 ## Fallback Material for MkDocs
 
 ```powershell
-uv run --project plugins/magistratura-enam-br mkdocs serve --config-file mkdocs.yml
-uv run --project plugins/magistratura-enam-br mkdocs build --strict --config-file mkdocs.yml --site-dir site-material
+uv run --project plugins/magistratura-enam-br --group docs mkdocs serve --config-file mkdocs.yml
+uv run --project plugins/magistratura-enam-br --group docs mkdocs build --strict --config-file mkdocs.yml --site-dir site-material
 ```
 
 As dependências documentais ficam no grupo `docs` e não integram as dependências de execução do plugin. O `mkdocs.yml` é mantido compatível com os dois geradores.
 
-## Gates dos incrementos 0.8.0
+## Validar o widget 0.8.2
 
-A branch `codex/incrementos-mcp-calibracao` reúne as tasks 1–8 e mantém o
-manifesto 0.8.0. A validação local aprova Python, Ruff, lockfile, integração,
-widget e os dois builds documentais. Capturas de sessões, ensaio de anexo
-no ChatGPT e MCP stdio na CLI são evidências distintas; não aprovam por si
-sós mérito jurídico, corpus oficial ou fullscreen em host real.
+Na pasta `plugins/magistratura-enam-br/web`, execute:
 
-As 42 capturas e a sessão stdio estão em
-`plugins/magistratura-enam-br/evals/pedagogia/task8/`. O relatório canônico
-é `docs/superpowers/audits/2026-10-02-validacao-incrementos-mcp-calibracao.md`.
-O corpus oficial ENAM 2026.1 foi adquirido e os achados comportamentais
-receberam instruções específicas e doze novas capturas. Revisão humana,
-classificação aprovada do corpus e conexão/card real continuam gates
-separados da publicação. Push/release/reinstalação foram autorizados;
-a conclusão operacional exige CI e conferência da árvore/cache.
+```powershell
+npm ci
+npm run lint
+npm test -- --run
+npm run build
+npm audit --audit-level=moderate
+```
+
+O Vite gera `web/dist/index.html`, o arquivo autocontido que o servidor entrega ao cliente. Os testes cobrem os três botões em um catálogo sem `obter_questao` e o envio quando somente o canal OpenAI aceita mensagens. O teste no ChatGPT de 30/11/2026 confirmou o ciclo de **Explique meu erro** até a resposta sobre a alternativa marcada.
 
 ## Publicação do site documental
 

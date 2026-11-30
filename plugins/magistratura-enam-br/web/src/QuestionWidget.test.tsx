@@ -272,16 +272,19 @@ test("ações de continuidade respeitam tentativa e resultado", async () => {
   expect(screen.getByRole("button", { name: "Outra questão sobre este ponto" })).toBeInTheDocument();
 });
 
-test("legado revalida sessão e envia mensagem uma vez sem nova tentativa", async () => {
-  const callTool = vi.fn().mockResolvedValue({ structuredContent: corrected });
+test.each(["Explique meu erro", "Aprofunde esta distinção", "Outra questão sobre este ponto"])("catálogo sem obter_questao revalida e envia uma vez: %s", async label => {
+  const callTool = vi.fn(async (name: string) => {
+    if (name !== "renderizar_questao") throw new Error("Unknown tool: " + name);
+    return { structuredContent: corrected };
+  });
   const sendFollowUpMessage = vi.fn().mockResolvedValue(undefined);
   window.openai = { callTool, sendFollowUpMessage };
   render(<QuestionWidget initialQuestion={corrected} />);
-  const button = screen.getByRole("button", { name: "Explique meu erro" });
+  const button = screen.getByRole("button", { name: label });
   await waitFor(() => expect(button).toBeEnabled());
   fireEvent.click(button); fireEvent.click(button);
   await waitFor(() => expect(sendFollowUpMessage).toHaveBeenCalledTimes(1));
-  expect(callTool.mock.calls).toEqual([["obter_questao", { session_id: ready.session_id }]]);
+  expect(callTool.mock.calls).toEqual([["renderizar_questao", { session_id: ready.session_id }]]);
   expect(sendFollowUpMessage.mock.calls[0][0].prompt).toContain(ready.session_id);
   expect(screen.getByText(/Pedido enviado ao chat/)).toBeInTheDocument();
 });
@@ -323,7 +326,7 @@ test("falha de mensagem permite nova tentativa explícita sem anunciar envio", a
   await userEvent.click(button);
   expect(await screen.findByText(/Pedido enviado ao chat/)).toBeInTheDocument();
   expect(sendFollowUpMessage).toHaveBeenCalledTimes(2);
-  expect(callTool.mock.calls.every(([name]) => name === "obter_questao")).toBe(true);
+  expect(callTool.mock.calls.every(([name]) => name === "renderizar_questao")).toBe(true);
 });
 
 test("consulta de continuidade não refocaliza a correção já lida", async () => {
@@ -340,7 +343,7 @@ test("falha de contexto SDK não bloqueia mensagem autossuficiente", async () =>
   const post = await connectHost(false, corrected, { message: {}, updateModelContext: {} });
   await userEvent.click(screen.getByRole("button", { name: "Aprofunde esta distinção" }));
   const query = post.mock.calls.map(([m]) => m).find(m => m.method === "tools/call")!;
-  expect(query.params.name).toBe("obter_questao");
+  expect(query.params.name).toBe("renderizar_questao");
   await hostMessage({ jsonrpc: "2.0", id: query.id, result: { content: [], structuredContent: corrected } });
   const context = post.mock.calls.map(([m]) => m).find(m => m.method === "ui/update-model-context")!;
   await hostMessage({ jsonrpc: "2.0", id: context.id, error: { code: -32603, message: "Context failed" } });

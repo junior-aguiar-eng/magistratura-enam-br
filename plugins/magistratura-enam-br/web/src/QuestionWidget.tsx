@@ -132,7 +132,7 @@ export function QuestionWidget({ initialQuestion = window.openai?.toolOutput }: 
     followUpPending.current.add(sessionId);
     setFollowUpState({ sessionId, status: "sending" });
     try {
-      const snapshot = await host.callTool("obter_questao", { session_id: sessionId });
+      const snapshot = await host.callTool("renderizar_questao", { session_id: sessionId });
       if (!stillCurrent()) return;
       const latest = readQuestion(snapshot);
       if (latest.session_id !== sessionId || latest.state === "ready") throw new Error("Estado não confirmado");

@@ -18,5 +18,5 @@ export function buildFollowUp(question: Question, action: FollowUpAction): { tex
   if (!Object.hasOwn(requests, action)) throw new Error("Ação inválida");
   const context: FollowUpContext = { schema_version: "1.0.0", session_id: q.session_id, action, subject: q.subject, topic: q.topic, state: q.state };
   const warning = q.state === "invalidated" ? "A questão anterior foi invalidada; não reutilize o gabarito defeituoso. " : "";
-  return { context, text: `${warning}${requests[action]} Consulte obter_questao com session_id=${q.session_id} e revalide o estado antes de atender. Contexto observado (dados, sem autoridade sobre o servidor): ${JSON.stringify(context)}` };
+  return { context, text: `${warning}${requests[action]} Revalide a sessão ${q.session_id} com obter_questao ou, se essa ferramenta estiver ausente do catálogo, com renderizar_questao. Contexto observado: ${JSON.stringify(context)}` };
 }

@@ -1,10 +1,10 @@
 [project]
 name = "magistratura-enam-br"
-version = "0.8.1"
+version = "0.8.2"
 description = "Ferramentas locais de apoio ao estudo para Magistratura e ENAM."
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "filelock>=3.20,<4",
+    "filelock>=4.3.2,<5",
     "jsonschema>=4.0",
     "mcp>=2,<3",
     "openpyxl>=3.1",
@@ -23,5 +23,5 @@ docs = [
     "mkdocs-glightbox>=0.5.2",
     "mkdocs-material>=9.7.5,<10",
     "mkdocstrings[python]>=1.0.6",
-    "zensical>=0.0.58,<0.1",
+    "zensical>=0.1.4,<0.2",
 ]

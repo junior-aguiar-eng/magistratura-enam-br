@@ -1,5 +1,11 @@
 # Continuação de manutenção
 
+## Manutenção local 0.8.2 — 2026-11-30
+
+O widget consulta `renderizar_questao` antes de cada pedido de continuidade e escolhe o canal de mensagens disponível. O recurso atual é `v3.html`. Os endereços `v1.html` e `v2.html` também entregam o bundle atual. O catálogo remoto pode manter metadados anteriores. Os testes de regressão ficam em `web/src/QuestionWidget.test.tsx` e `web/src/mcp-host.test.ts`.
+
+Validação da 0.8.2 em 30/11/2026: 615 testes Python, 97 do widget, 42 verificações de integração, Ruff, TypeScript, build do widget e ambos os builds documentais aprovados. As auditorias npm e uv retornaram zero vulnerabilidades conhecidas. Em conversa temporária no ChatGPT, o clique em **Explique meu erro** enviou o pedido e o modelo explicou a alternativa marcada na sessão reaberta. Os outros dois botões foram cobertos pelos testes automatizados.
+
 ## Entrega autorizada 0.8.1 — 2026-10-09
 
 O candidato autorizou commit, push e instalação da otimização de latência.
