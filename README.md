@@ -86,21 +86,15 @@ Depois da instalação, abra uma nova tarefa no Codex. O instalador não envia a
 
 ### Pelo marketplace Git
 
-```powershell
-codex plugin marketplace add junior-aguiar-eng/magistratura-enam-br --ref v0.8.0
-codex plugin add magistratura-enam-br@magistratura-enam-br
-```
-
-Esse comando instala a tag `v0.8.0`. O repositório é público e pode ser obtido sem permissão individual de leitura. A instalação é local por computador e não é sincronizada automaticamente.
-
-Para instalar a versão 0.8.2 com a correção dos botões, use a branch de desenvolvimento e confira a versão instalada no Codex.
+Para instalar a [versão estável 0.8.2](https://github.com/junior-aguiar-eng/magistratura-enam-br/releases/tag/v0.8.2), execute no PowerShell:
 
 ```powershell
-codex plugin marketplace add junior-aguiar-eng/magistratura-enam-br --ref codex/incrementos-mcp-calibracao
+codex plugin marketplace add junior-aguiar-eng/magistratura-enam-br --ref v0.8.2
 codex plugin add magistratura-enam-br@magistratura-enam-br
+codex plugin list -m magistratura-enam-br --json
 ```
 
-Confira a saída de `codex plugin list -m magistratura-enam-br --json`. Para esta atualização, a entrada instalada deve indicar `0.8.2` e `enabled: true`. O ChatGPT usa a cópia do servidor indicada no perfil do túnel.
+Confira se a entrada instalada mostra `0.8.2` e `enabled: true`. Abra uma nova tarefa do Codex para carregar a versão. Se o marketplace já estiver associado a outra referência, siga o [guia de atualização](docs/site/instalacao.md#atualizar-o-cadastro-do-marketplace).
 
 ### Uso do MCP no Claude Code
 
