@@ -94,7 +94,7 @@ codex plugin add magistratura-enam-br@magistratura-enam-br
 codex plugin list -m magistratura-enam-br --json
 ```
 
-Confira se a entrada instalada mostra `0.8.2` e `enabled: true`. Abra uma nova tarefa do Codex para carregar a versão. Se o marketplace já estiver associado a outra referência, siga o [guia de atualização](docs/site/instalacao.md#atualizar-um-marketplace-ja-cadastrado).
+Confira se a entrada instalada mostra `0.8.2` e `enabled: true`. Abra uma nova tarefa do Codex para carregar a versão. Se o marketplace já estiver associado a outra referência, siga o [guia de atualização](docs/site/instalacao.md#atualizar-o-cadastro-do-marketplace).
 
 ### Uso do MCP no Claude Code
 

@@ -23,7 +23,7 @@ No Windows, também é possível instalar a partir de um ZIP descompactado em pa
 
 O Codex usa a configuração MCP local por `stdio`. O ChatGPT exige conexão remota; para este servidor privado, o [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) fornece essa conexão sem abrir porta de entrada. A instalação do plugin no Codex não demonstra que o app do ChatGPT esteja conectado, nem instala automaticamente nele uma habilidade global avulsa do Codex.
 
-## Atualizar um marketplace já cadastrado
+## Atualizar o cadastro do marketplace
 
 Se o Codex informar que o nome do marketplace já está em uso com outra tag, branch ou pasta, remova o registro anterior com `codex plugin marketplace remove magistratura-enam-br`. Em seguida, execute os comandos da seção **Versão estável**. Essa troca de referência preserva os arquivos da biblioteca de estudo.
 
