@@ -330,11 +330,20 @@ test("falha de mensagem permite nova tentativa explícita sem anunciar envio", a
 });
 
 test("consulta de continuidade não refocaliza a correção já lida", async () => {
-  window.openai = { callTool: vi.fn().mockResolvedValue({ structuredContent: { ...corrected } }), sendFollowUpMessage: vi.fn().mockResolvedValue(undefined) };
+  let finish!: () => void;
+  const sending = new Promise<void>(resolve => { finish = resolve; });
+  const sendFollowUpMessage = vi.fn(() => sending);
+  window.openai = { callTool: vi.fn().mockResolvedValue({ structuredContent: { ...corrected } }), sendFollowUpMessage };
   render(<QuestionWidget initialQuestion={corrected} />);
   const button = screen.getByRole("button", { name: "Aprofunde esta distinção" });
   await waitFor(() => expect(button).toBeEnabled());
   await userEvent.click(button);
+  expect(await screen.findByText("Preparando pedido…")).toBeInTheDocument();
+  expect(button).toHaveAttribute("aria-disabled", "true");
+  expect(button).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  expect(sendFollowUpMessage).toHaveBeenCalledTimes(1);
+  await act(async () => finish());
   expect(await screen.findByText(/Pedido enviado ao chat/)).toBeInTheDocument();
   expect(button).toHaveFocus();
 });

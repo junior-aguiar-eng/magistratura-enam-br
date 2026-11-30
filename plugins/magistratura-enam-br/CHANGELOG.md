@@ -2,6 +2,7 @@
 
 ## [0.8.2] — 2026-11-30
 
+- O botão de continuidade mantém o foco do teclado enquanto o pedido está em andamento. Ativá-lo novamente durante o envio mantém um único pedido.
 - Os três botões de continuidade recuperam a questão com a ferramenta presente nos catálogos anteriores. Quando o SDK oferece apenas ferramentas, o card também reconhece o canal de mensagens OpenAI.
 - O card usa um novo endereço de recurso e continua atendendo os dois endereços anteriores. A compilação usa React 19.3, MCP Apps 2, TypeScript 7 e Vite 8.
 - Atualiza o servidor para MCP 2.3 e renova as dependências Python de execução, testes e documentação para o ambiente Python 3.14.

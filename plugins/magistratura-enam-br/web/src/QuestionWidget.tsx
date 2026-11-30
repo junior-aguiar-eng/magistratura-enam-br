@@ -219,7 +219,10 @@ export function QuestionWidget({ initialQuestion = window.openai?.toolOutput }: 
       </div>)}</details>}
     </section>}
     {actions.length > 0 && <section aria-label="Continuar o estudo" className="followup">
-      <div className="followup-actions">{actions.map(action => <button key={action} disabled={!connected || followUp?.status === "sending"} onClick={() => void requestFollowUp(action)}>{followUpLabels[action]}</button>)}</div>
+      <div className="followup-actions">{actions.map(action => (
+        <button key={action} disabled={!connected} aria-disabled={followUp?.status === "sending" || undefined}
+          onClick={() => void requestFollowUp(action)}>{followUpLabels[action]}</button>
+      ))}</div>
       <p role="status">{followUp?.status === "sending" ? "Preparando pedido…" : followUp?.status === "sent" ? "Pedido enviado ao chat." : followUp?.status === "copy" ? "Copie este pedido e envie no chat." : ""}</p>
       {followUp?.status === "error" && <p role="alert">Não foi possível enviar o pedido. Você pode tentar novamente.</p>}
       {followUp?.status === "copy" && <textarea aria-label="Pedido para copiar no chat" readOnly rows={5} value={followUp.text} onFocus={event => event.target.select()} />}
