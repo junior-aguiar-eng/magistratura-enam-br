@@ -1,5 +1,11 @@
 # Continuação de manutenção
 
+## Correção local da leitura do índice — 2026-12-01
+
+O indexador agora enumera somente caminhos relativos e abre cada candidato uma vez no limite de consumo. Em POSIX, a travessia parte do descritor da raiz e recusa links em todos os componentes; no Windows, a abertura bloqueia escrita/substituição concorrente e confirma pelo handle que o destino final permanece na biblioteca, sem excluir arquivos sincronizados apenas por usarem pontos de nova análise internos. Tipo regular, tamanho e identidade são conferidos no descritor antes e depois da leitura limitada. Hash, metadados e texto derivam do mesmo snapshot de bytes.
+
+As regressões de `tests/test_mcp_indexer.py` trocam um candidato descoberto por link externo e ampliam outro além do teto antes do consumo. Ambas exigem documento ausente e motivo de descarte específico, preservando a indexação e a reutilização ordinárias já cobertas no mesmo arquivo.
+
 ## Manutenção local 0.8.2 — 2026-11-30
 
 O widget consulta `renderizar_questao` antes de cada pedido de continuidade e escolhe o canal de mensagens disponível. O recurso atual é `v3.html`. Os endereços `v1.html` e `v2.html` também entregam o bundle atual. O catálogo remoto pode manter metadados anteriores. Os testes de regressão ficam em `web/src/QuestionWidget.test.tsx` e `web/src/mcp-host.test.ts`.

@@ -51,6 +51,8 @@ Questões prontas validam a cobertura dos quatro distratores e exigem fontes qua
 
 `indexar_acervo(confirmar_gravacao_local=true)` também reconstrói índices inválidos; a troca do arquivo só ocorre após concluir a leitura da biblioteca. A sincronização automática continua sem reparar índices ausentes ou inválidos.
 
+Cada Markdown elegível é aberto uma única vez para a indexação. O descritor aberto é validado como arquivo regular dentro da biblioteca, a leitura respeita o limite configurado mesmo diante de crescimento concorrente e os mesmos bytes originam hash, metadados e texto; redirecionamentos externos e arquivos alterados durante a leitura são ignorados com segurança.
+
 O widget usa o SDK MCP Apps e apresenta fontes, exceções e armadilhas após a resposta. A validação comportamental pode ser registrada com `scripts/registrar_execucao_pedagogica.py`; veja [o protocolo do benchmark](evals/pedagogia/benchmark-juridico/README.md). Aprovação jurídica humana e homologação visual em host real permanecem verificações distintas dos testes locais.
 
 ## Ambiente de desenvolvimento
