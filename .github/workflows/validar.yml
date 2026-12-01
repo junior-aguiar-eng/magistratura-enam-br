@@ -40,13 +40,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
       - name: Instalar CLI do Codex
         run: npm install --global @openai/codex@0.172.0
       - name: Validar marketplace e bundle pelo Codex
         working-directory: ${{ github.workspace }}
         run: |
-          codex plugin marketplace add .
-          codex plugin add magistratura-enam-br@magistratura-enam-br
+          $env:CODEX_HOME = Join-Path $env:RUNNER_TEMP 'codex-validacao'
+          $acervo = Join-Path $env:RUNNER_TEMP 'Acervo de teste'
+          [void][System.IO.Directory]::CreateDirectory($env:CODEX_HOME)
+          [void][System.IO.Directory]::CreateDirectory($acervo)
+          .\INSTALAR.ps1 -Acervo $acervo
+          $config = Join-Path $env:CODEX_HOME 'plugins\data\magistratura-enam-br-magistratura-enam-br\library-config.json'
+          $env:ESTUDO_JURIDICO_TEST_CONFIG = $config
+          Push-Location plugins/magistratura-enam-br
+          try {
+            uv run python -c "import os; from pathlib import Path; from mcp_server.config import LibraryConfig; from mcp_server.tools import StudyService; assert StudyService(LibraryConfig.load(Path(os.environ['ESTUDO_JURIDICO_TEST_CONFIG']))).diagnose_library()['index_status'] == 'missing'"
+            if ($LASTEXITCODE -ne 0) { throw 'O MCP não carregou a configuração do instalador.' }
+          }
+          finally { Pop-Location }
+          $hash = (Get-FileHash -LiteralPath $config).Hash
+          .\INSTALAR.ps1 -Acervo $acervo
+          if ((Get-FileHash -LiteralPath $config).Hash -ne $hash) { throw 'A reinstalação alterou o acervo configurado.' }
 
   validar-widget:
     runs-on: windows-latest
