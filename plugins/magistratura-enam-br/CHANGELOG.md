@@ -1,5 +1,9 @@
 # Changelog
 
+## [Não publicado]
+
+- Vincula validação, limite de bytes, hash, metadados e decodificação de cada Markdown ao mesmo descritor seguro; rejeita trocas por redirecionamentos externos, crescimento acima do limite e alterações durante a leitura.
+
 ## [0.8.2] — 2026-11-30
 
 - O botão de continuidade mantém o foco do teclado enquanto o pedido está em andamento. Ativá-lo novamente durante o envio mantém um único pedido.

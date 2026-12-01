@@ -1,6 +1,9 @@
 import hashlib
 from pathlib import Path
 
+import pytest
+
+from mcp_server import indexer
 from mcp_server.config import LibraryConfig
 from mcp_server.indexer import index_library
 
@@ -92,4 +95,52 @@ def test_indexacao_nao_altera_os_markdown(tmp_path):
     index_library(config(raiz))
 
     assert {arquivo: sha256(arquivo) for arquivo in arquivos} == hashes_antes
+
+
+def test_rejeita_link_externo_trocado_apos_descoberta(tmp_path, monkeypatch):
+    raiz = tmp_path / "biblioteca"
+    raiz.mkdir()
+    candidato = raiz / "civil.md"
+    candidato.write_text("# Civil\n\nConteúdo autorizado.", encoding="utf-8")
+    externo = tmp_path / "segredo.md"
+    externo.write_text("SEGREDO FORA DA BIBLIOTECA", encoding="utf-8")
+    descobrir = indexer._discover_markdown
+
+    def trocar_apos_descoberta(configuracao):
+        descobertos, ignorados = descobrir(configuracao)
+        candidato.unlink()
+        try:
+            candidato.symlink_to(externo)
+        except OSError as erro:
+            pytest.skip(f"symlink indisponível neste Windows: {erro}")
+        return descobertos, ignorados
+
+    monkeypatch.setattr(indexer, "_discover_markdown", trocar_apos_descoberta)
+
+    resultado = index_library(config(raiz))
+
+    assert resultado.manifest["documents"] == []
+    assert resultado.ignored_files == ({"relative_path": "civil.md", "reason": "unsafe_path"},)
+
+
+def test_rejeita_crescimento_apos_descoberta_acima_do_limite(tmp_path, monkeypatch):
+    raiz = tmp_path / "biblioteca"
+    raiz.mkdir()
+    candidato = raiz / "processo.md"
+    candidato.write_text("# Processo", encoding="utf-8")
+    descobrir = indexer._discover_markdown
+
+    def ampliar_apos_descoberta(configuracao):
+        descobertos, ignorados = descobrir(configuracao)
+        candidato.write_bytes(b"x" * 101)
+        return descobertos, ignorados
+
+    monkeypatch.setattr(indexer, "_discover_markdown", ampliar_apos_descoberta)
+
+    resultado = index_library(config(raiz, max_file_bytes=100))
+
+    assert resultado.manifest["documents"] == []
+    assert resultado.ignored_files == (
+        {"relative_path": "processo.md", "reason": "file_too_large"},
+    )
 
