@@ -8,9 +8,11 @@ Não há uma segunda versão de código para o ChatGPT: `.app.json` registra o a
 
 ## Pré-requisitos locais
 
-1. Crie `library-config.json` no diretório de dados do plugin com o caminho absoluto da biblioteca autorizada, `write_consent: true`, exclusões `.git`, `.estudo-juridico` e `node_modules`, e os limites documentados no schema.
+1. Crie `library-config.json` no diretório de dados do plugin com o caminho absoluto da biblioteca autorizada, `write_consent: true`, exclusões `.git`, `.estudo-juridico` e `node_modules`, e os limites documentados no schema. Crie a subpasta `.estudo-juridico` dentro da biblioteca para receber o estado local.
 2. Para validar o transporte HTTP diretamente, inicie o servidor com `uv run python -m mcp_server.server --config <arquivo> --transport streamable-http --host 127.0.0.1 --port 8765` e confirme o endpoint com um cliente MCP.
 3. Para o túnel, prefira o transporte `stdio`: configure o comando do perfil para executar `uv run python -m mcp_server.server --config <arquivo> --transport stdio`. No Windows, o executável, o diretório do plugin e o arquivo de configuração devem ser passados com quoting íntegro; um caminho auxiliar sem espaços pode ser usado se a versão instalada do cliente não preservar esses argumentos.
+
+O instalador atual do repositório, chamado na raiz com `.\INSTALAR.ps1 -Acervo 'C:\Estudos\ENAM'`, pode preparar o primeiro passo. Use no perfil do túnel o caminho de `library-config.json` exibido pelo instalador. Cada pessoa usa uma pasta de estudo e uma conexão autorizadas por ela.
 
 ## Túnel e registro privado
 

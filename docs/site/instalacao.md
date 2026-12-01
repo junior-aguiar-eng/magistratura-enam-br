@@ -21,6 +21,18 @@ Confira `version: 0.8.2` e `enabled: true` na entrada do plugin instalado. Abra 
 
 No Windows, também é possível instalar a partir de um ZIP descompactado em pasta permanente com `.\INSTALAR.ps1` na raiz do repositório. Use `.\INSTALAR.ps1 -InstalarDependencias` para preparar as dependências Python do plugin. A conexão privada do ChatGPT e a inicialização automática do túnel são opcionais e exigem configuração separada.
 
+## Configurar o acervo local no Codex
+
+No código atual do repositório, execute o instalador na raiz com uma pasta de estudo existente, que pode estar vazia:
+
+```powershell
+.\INSTALAR.ps1 -Acervo 'C:\Estudos\ENAM'
+```
+
+O comando prepara as dependências e cria `library-config.json` no diretório de dados do plugin, normalmente `%USERPROFILE%\.codex\plugins\data\magistratura-enam-br-magistratura-enam-br`. Se `CODEX_HOME` estiver definido, ele é usado como base. O parâmetro `-Acervo` autoriza o registro local de questões e tentativas na pasta indicada. O instalador preserva a configuração anterior. Em uma nova tarefa no Codex, solicite uma questão para conferir o card. Para buscar nos Markdown da pasta, solicite também a primeira indexação.
+
+## Conectar o ChatGPT
+
 O Codex usa a configuração MCP local por `stdio`. O ChatGPT exige conexão remota; para este servidor privado, o [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) fornece essa conexão sem abrir porta de entrada. A instalação do plugin no Codex não demonstra que o app do ChatGPT esteja conectado, nem instala automaticamente nele uma habilidade global avulsa do Codex.
 
 ## Atualizar o cadastro do marketplace

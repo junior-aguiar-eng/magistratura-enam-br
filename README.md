@@ -33,6 +33,8 @@ O plugin prioriza rigor jurídico, prática deliberada, feedback explicativo, re
 
 As questões objetivas também podem usar um servidor MCP local e um widget interativo. O modelo gera o conteúdo jurídico; o servidor mantém o gabarito fora do navegador até a tentativa e registra questões e respostas somente na biblioteca local autorizada. No Codex, a conexão é por `stdio`; no ChatGPT, depende de um túnel privado configurado separadamente. Consulte [Questões interativas](docs/site/questoes-interativas.md) e [Conexão privada com o ChatGPT](plugins/magistratura-enam-br/docs/chatgpt-local.md).
 
+O pacote `magistratura-enam-br` reúne as skills e o servidor de questões neste repositório. O plugin avulso `estudo-juridico-magistratura-br`, que pode aparecer em instalações anteriores do ChatGPT, contém uma skill de estudo e é independente deste pacote.
+
 Na versão 0.8.2, uma questão respondida pode servir de ponto de partida para outro pedido no chat. Use **Aprofunde esta distinção** para explorar o fundamento ou **Outra questão sobre este ponto** para continuar o treino. Se você errou, **Explique meu erro** pede uma explicação sobre a alternativa que marcou.
 
 Após a primeira indexação explícita, é possível instalar separadamente uma verificação pontual do acervo Markdown: ela roda no login e a cada dez minutos, atualiza o índice somente quando detecta mudança e encerra, sem manter um monitor de arquivos residente. A opção e sua remoção estão descritas no [guia de conexão local](plugins/magistratura-enam-br/docs/chatgpt-local.md#verificação-pontual-do-índice-no-windows).
@@ -83,6 +85,14 @@ Para preparar as dependências Python do plugin, inclusive as usadas pelo MCP e 
 ```
 
 Depois da instalação, abra uma nova tarefa no Codex. O instalador não envia arquivos, credenciais ou dados de estudo.
+
+No código atual do repositório, você pode instalar e configurar as questões interativas locais no mesmo comando. Passe uma pasta existente, que pode começar vazia:
+
+```powershell
+.\INSTALAR.ps1 -Acervo 'C:\Estudos\ENAM'
+```
+
+Ao indicar a pasta, você autoriza o armazenamento local das questões e tentativas nela. O parâmetro prepara as dependências Python, preserva configurações existentes e não indexa a pasta automaticamente. A criação do app privado do ChatGPT segue o [guia de conexão](plugins/magistratura-enam-br/docs/chatgpt-local.md).
 
 ### Pelo marketplace Git
 
